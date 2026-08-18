@@ -1,0 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&display=swap');
+:root{
+  --primary: #ffb703;
+  --secondary: #83c5be;
+  --pink: #ff6b81;
+}
+body{font-family: 'Baloo 2', cursive; background: linear-gradient(135deg,#fff7fb 0%, #f0f9ff 100%)}
+.header{background:linear-gradient(90deg,var(--primary),var(--secondary)); color:white; padding:20px 0}
+.logo{font-size:28px; font-weight:700}
