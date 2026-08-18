@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useReducer } from 'react'
 import { Assignment } from '../types'
+import { dummyAssignments } from '../data/dummyAssignments'
 
 type State = { assignments: Assignment[] }
 
@@ -35,31 +36,26 @@ export function AssignmentsProvider({ children }: { children: React.ReactNode })
   const [state, dispatch] = useReducer(reducer, initial)
 
   useEffect(() => {
-    const raw = localStorage.getItem('assignments')
-    if (raw) dispatch({ type: 'load', payload: JSON.parse(raw) })
-    else {
-      // seed with fun sample assignments
-      const seed: Assignment[] = [
-        {
-          id: 'a1',
-          title: 'Math: Dino Counting',
-          dueDate: new Date(Date.now() + 1000 * 60 * 60 * 24 * 2).toISOString(),
-          statement: 'Count the number of dinosaurs in the picture and write down the answer.',
-        },
-        {
-          id: 'a2',
-          title: 'Science: Lava Lamp Report',
-          dueDate: new Date(Date.now() + 1000 * 60 * 60 * 24 * 5).toISOString(),
-          statement: 'Create a mini lava lamp and describe what happens when you shake it.',
-        },
-        {
-          id: 'a3',
-          title: 'Art: Rocket Sticker',
-          dueDate: new Date(Date.now() + 1000 * 60 * 60 * 24 * 1).toISOString(),
-          statement: 'Design a rocket and paste a photo of it here.',
-        },
-      ]
-      dispatch({ type: 'load', payload: seed })
+    try {
+      const raw = localStorage.getItem('assignments')
+      if (raw) {
+        const parsed = JSON.parse(raw)
+        // if parsed is a non-empty array, load it; otherwise seed dummy data
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          dispatch({ type: 'load', payload: parsed })
+        } else {
+          dispatch({ type: 'load', payload: dummyAssignments })
+          localStorage.setItem('assignments', JSON.stringify(dummyAssignments))
+        }
+      } else {
+        dispatch({ type: 'load', payload: dummyAssignments })
+        localStorage.setItem('assignments', JSON.stringify(dummyAssignments))
+      }
+    } catch (err) {
+      // on parse error, seed fresh data
+      console.error('Failed to read assignments from localStorage, seeding dummy data', err)
+      dispatch({ type: 'load', payload: dummyAssignments })
+      localStorage.setItem('assignments', JSON.stringify(dummyAssignments))
     }
   }, [])
 

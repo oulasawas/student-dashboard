@@ -4,7 +4,7 @@ import HomeworkCard from '../HomeworkCard/HomeworkCard'
 
 export default function Dashboard() {
   const { state } = useAssignments()
-
+    console.log(state)
   return (
     <section style={{padding:'24px 0'}}>
       <h2 style={{margin:'0 0 12px'}}>Your Upcoming Homework</h2>
